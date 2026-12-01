@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here.
 
+## 2.1.0 - Unreleased
+
+### Added
+
+- The exception messages of `@livewireTagifyScripts` are translated in English and Arabic under the `tagify` namespace, and published with the `pharaonic`, `livewire-tagify`, `pharaonic-translations`, and `tagify-translations` tags. The English messages are unchanged.
+
+### Security
+
+- `data-options` can no longer write to `Object.prototype`: the keys `__proto__`, `constructor`, and `prototype` are ignored when its settings are merged.
+
+### Behavior Changes from 2.0.x
+
+- `php artisan vendor:publish --tag=livewire-tagify` also copies the translations to the application's lang directory, next to the deprecated script copy.
+
 ## 2.0.0 - 2026-10-24
 
 The 2.x line for Livewire 2, and the successor of 1.2.1. A `^1.2` constraint never moves here: run `composer require pharaonic/livewire-tagify:^2.0`. The documentation's upgrade guide lists every change.
