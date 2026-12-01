@@ -12,8 +12,7 @@
   <a href="https://packagist.org/packages/pharaonic/livewire-tagify" target="_blank"><img src="https://poser.pugx.org/pharaonic/livewire-tagify/downloads" alt="Packagist Downloads"></a>
 </p>
 
-<h3 align="center">Tagify for Livewire components.</h3>
-<h5 align="center">Two-way <code>wire:model</code> binding for tags, select, and mix modes, built on Livewire Assistant.</h5>
+<h3 align="center">Tagify for Livewire components: two-way <code>wire:model</code> binding for tags, select, and mix modes.</h3>
 <br>
 
 ## Installation
@@ -43,11 +42,11 @@ The field follows `skills` both ways: adding or removing a tag updates the compo
 
 ## Documentation
 
-Read the full [Livewire Tagify documentation](https://pharaonic.dev/packages/livewire/tagify) for value shapes, modes, options, and bundlers such as Vite.
+Full documentation: [Livewire Tagify Documentation](https://pharaonic.dev/packages/livewire/tagify).
 
 ## Support & Security
 
-See [SUPPORT.md](SUPPORT.md) and [SECURITY.md](SECURITY.md).
+See [SUPPORT.md](SUPPORT.md) and [SECURITY.md](SECURITY.md). Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
