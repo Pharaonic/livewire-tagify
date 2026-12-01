@@ -21,14 +21,29 @@ final class TagifyServiceProvider extends ServiceProvider
         $this->loadRoutesFrom(__DIR__.'/../routes/tagify.php');
 
         Blade::directive('livewireTagifyScripts', [Script::class, 'directive']);
+        $this->loadTranslationsFrom(__DIR__.'/../resources/lang', 'tagify');
 
-        // Deprecated aliases: <x-pharaonic-tagify::scripts /> and the "livewire-tagify" publish tag.
+        // Deprecated aliases: <x-pharaonic-tagify::scripts /> and publishing the script with the "livewire-tagify" tag.
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'pharaonic-tagify');
 
         if ($this->app->runningInConsole()) {
             $this->publishes([
                 Script::path() => public_path('vendor/pharaonic/pharaonic.tagify.min.js'),
             ], 'livewire-tagify');
+
+            $this->publishes([
+                __DIR__.'/../resources/lang' => $this->langPath().'/vendor/tagify',
+            ], ['pharaonic', 'livewire-tagify', 'pharaonic-translations', 'tagify-translations']);
         }
+    }
+
+    /**
+     * The application's lang directory: lang/ from Laravel 9 when it exists, resources/lang before.
+     */
+    private function langPath(): string
+    {
+        $path = $this->app->make('path.lang');
+
+        return is_string($path) ? $path : $this->app->resourcePath('lang');
     }
 }
