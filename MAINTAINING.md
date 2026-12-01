@@ -49,6 +49,10 @@ Versions are `N.minor.patch`, where `N` is the Livewire major. Releases 1.0.0 to
 - 3.x: Livewire 3 supports Laravel 10 to 13 on PHP 8.1 to 8.5. The Laravel 10 floor is 10.15, the first release with `Stringable::isUrl()`, which Livewire 3.8.3 calls when it renders its scripts. `^3.8.3` keeps every Livewire release with a known advisory out. A plain `wire:model` is deferred; `.live`, `.lazy`, `.change`, and `.blur` write right away, since a Tagify change is the change and blur those wait for. Navigation is `wire:navigate`, so the script tags carry `data-navigate-once`. `composer check` runs on PHP 8.1 with the highest dependencies, which resolve Laravel 10. Fixtures read the component id with `$this->getId()`.
 - The advisory ignore list covers the Laravel framework tree of the line, which no longer receives security fixes, following the Laravel DNA.
 
+## AI ready
+
+The line ships Laravel Boost resources (`resources/boost/`: the guideline and the `tagify-development` skill), with `BoostResourcesTest`, the README `AI Ready` badge and the docs `ai-ready` section. Boost installs them only when the application selects `pharaonic/livewire-tagify` (the `packages` list of `boost.json`). Keep them the same on 3.x and 4.x apart from the Livewire semantics each line documents, and port a change like a fix.
+
 ## Verification
 
 ```bash
