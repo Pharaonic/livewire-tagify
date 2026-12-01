@@ -20,13 +20,111 @@ permissions:
 
 # The 2.x line follows Livewire 2, which supports several Laravel majors. Each
 # major is listed with the PHP minors it supports, instead of reading one
-# ">=8.A <8.B" constraint.
+# ">=8.A <8.B" constraint. Stages run in order: validate -> style -> analyse ->
+# tests -> security -> build, and the final "Quality gate" job is the one
+# required status. Style, analysis and the audit run on the lowest PHP with the
+# highest dependencies: a newer PHP installs a newer Pint with extra rules.
 jobs:
-  php:
-    name: PHP ${{ matrix.pair.php }} - Laravel ${{ matrix.pair.laravel }} - ${{ matrix.os }} - ${{ matrix.dependencies }}
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.0"
+          extensions: fileinfo, pdo_sqlite, sqlite3
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+        with:
+          dependency-versions: highest
+          composer-options: "--with laravel/framework:^9.0 --with orchestra/testbench:^7.0"
+
+      - name: Validate
+        run: composer validate --strict
+
+  style:
+    name: Style
+    needs:
+      - validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.0"
+          extensions: fileinfo, pdo_sqlite, sqlite3
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+        with:
+          dependency-versions: highest
+          composer-options: "--with laravel/framework:^9.0 --with orchestra/testbench:^7.0"
+
+      - name: Pint
+        run: composer format:check
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+  analyse:
+    name: Analyse
+    needs:
+      - style
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.0"
+          extensions: fileinfo, pdo_sqlite, sqlite3
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+        with:
+          dependency-versions: highest
+          composer-options: "--with laravel/framework:^9.0 --with orchestra/testbench:^7.0"
+
+      - name: Analyse
+        run: composer analyse
+
+  # One fail-fast matrix holds every test combination, including the JavaScript
+  # unit tests and the real-browser suite, so a failure cancels the rest.
+  tests:
+    name: Tests - PHP ${{ matrix.pair.php }} - Laravel ${{ matrix.pair.laravel }} - ${{ matrix.os }} - ${{ matrix.dependencies }}
+    needs:
+      - analyse
 
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         pair:
           - { php: "8.0", laravel: "7", constraints: "--with laravel/framework:^7.30 --with orchestra/testbench:^5.20", browser: true }
@@ -47,10 +145,9 @@ jobs:
 
     runs-on: ${{ matrix.os }}
 
-    # composer check runs once, on the lowest PHP with the highest dependencies:
-    # a newer PHP installs a newer Pint with extra rules.
+    # The JavaScript is the same on every PHP, so the JavaScript unit tests and
+    # the browser suite run on the lowest PHP of each Laravel major.
     env:
-      CHECK: ${{ matrix.os == 'ubuntu-latest' && matrix.pair.php == '8.0' && matrix.pair.laravel == '9' && matrix.dependencies == 'highest' }}
       BROWSER: ${{ matrix.os == 'ubuntu-latest' && matrix.pair.browser }}
 
     steps:
@@ -58,7 +155,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ matrix.pair.php }}
           extensions: fileinfo, pdo_sqlite, sqlite3
@@ -66,24 +163,19 @@ jobs:
           tools: composer:v2
 
       - name: Install dependencies
-        uses: ramsey/composer-install@v4
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
         with:
           dependency-versions: ${{ matrix.dependencies }}
           composer-options: ${{ matrix.pair.constraints }}
 
-      - name: Check
-        if: env.CHECK == 'true'
-        run: composer check
-
+      # Static analysis on every combination: the framework types differ between
+      # the lowest and highest releases of each major.
       - name: Analyse
-        if: env.CHECK != 'true'
         run: composer analyse
 
       - name: Run tests
-        if: env.CHECK != 'true'
         run: composer test
 
-      # The JavaScript is the same on every PHP, so the browser suite runs on the lowest PHP of each Laravel major.
       - name: Setup Node
         if: env.BROWSER == 'true'
         uses: actions/setup-node@v7
@@ -91,11 +183,15 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      - name: Install browsers
+      - name: Install Node dependencies and browsers
         if: env.BROWSER == 'true'
         run: |
           npm ci
           npx playwright install --with-deps chromium firefox webkit
+
+      - name: JavaScript unit tests
+        if: env.BROWSER == 'true'
+        run: npm test
 
       # Real Livewire 2 components, real browsers.
       - name: Run browser tests
@@ -113,13 +209,58 @@ jobs:
           path: test-results/
           retention-days: 7
 
-  javascript:
-    name: JavaScript
+  # The audit is judged with the highest dependencies; lowest installs are old by definition.
+  security:
+    name: Security
+    needs:
+      - tests
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.0"
+          extensions: fileinfo, pdo_sqlite, sqlite3
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+        with:
+          dependency-versions: highest
+          composer-options: "--with laravel/framework:^9.0 --with orchestra/testbench:^7.0"
+
+      - name: Security audit
+        run: composer security
+
+  # dist/ is committed so Composer users need no Node build; it must match the sources.
+  build:
+    name: Build
+    needs:
+      - security
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.0"
+          extensions: fileinfo, pdo_sqlite, sqlite3
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+        with:
+          dependency-versions: highest
+          composer-options: "--with laravel/framework:^9.0 --with orchestra/testbench:^7.0"
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -127,15 +268,44 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      - name: Install dependencies
+      - name: Install Node dependencies
         run: npm ci
 
-      - name: Lint
-        run: npm run lint
-
-      - name: Unit tests
-        run: npm test
-
-      # dist/ is committed so Composer users need no Node build; it must match the sources.
       - name: Verify the committed build
         run: npm run build:check
+
+      - name: Verify Composer archive
+        shell: bash
+        run: |
+          mkdir -p /tmp/pharaonic-ci-archive
+          composer archive --format=zip --dir=/tmp/pharaonic-ci-archive --file=package
+          unzip -t /tmp/pharaonic-ci-archive/package.zip
+          unzip -l /tmp/pharaonic-ci-archive/package.zip | grep -q 'dist/livewire-tagify.js'
+          unzip -l /tmp/pharaonic-ci-archive/package.zip | grep -q 'resources/lang/ar/messages.php'
+
+  quality:
+    name: Quality gate
+    if: ${{ always() }}
+    needs:
+      - validate
+      - style
+      - analyse
+      - tests
+      - security
+      - build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Require every stage to succeed
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY_CHECK'
+          import json, os, sys
+          results = json.loads(os.environ['NEEDS_JSON'])
+          failed = {name: job['result'] for name, job in results.items() if job['result'] != 'success'}
+          if failed:
+              print('Required stages did not succeed:', failed)
+              sys.exit(1)
+          print('Every required stage succeeded.')
+          PY_CHECK
