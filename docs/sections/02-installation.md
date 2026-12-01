@@ -76,7 +76,7 @@ Pass a nonce when your CSP uses one. Both tags get it, escaped.
 @livewireTagifyScripts(['nonce' => $cspNonce])
 ```
 
-`nonce` is the only option. An unknown option or a non-string nonce throws an `InvalidArgumentException` while the view renders. The scripts never use `eval` or inline code.
+`nonce` is the only option. An unknown option or a non-string nonce throws an `InvalidArgumentException` while the view renders, with its message in the application's locale (see [Translations](#translations)). The scripts never use `eval` or inline code.
 
 ### How the Script Is Served
 
@@ -85,6 +85,35 @@ Pass a nonce when your CSP uses one. Both tags get it, escaped.
 | `GET /pharaonic/livewire-tagify/tagify.js` | `pharaonic.livewire-tagify.script` |
 
 The route serves `dist/livewire-tagify.js` from the installed package, without session or cookies. The `id` query value is a hash of the file: a matching `id` is cached for a year, anything else is served with `no-cache`. After `composer update` the hash changes, so browsers fetch the new script on the next page load. Nothing needs publishing, and the route works with `php artisan route:cache`.
+
+A request with the current `id`:
+
+```http title="Request" no-copy
+GET /pharaonic/livewire-tagify/tagify.js?id=0d8eee40cb71f6d7 HTTP/1.1
+```
+
+Its response:
+
+```http title="Response" no-copy
+HTTP/1.1 200 OK
+Content-Type: application/javascript; charset=utf-8
+Cache-Control: immutable, max-age=31536000, public
+X-Content-Type-Options: nosniff
+
+(the contents of dist/livewire-tagify.js)
+```
+
+Without `id`, or with any other value, the response is the same file with `200 OK` and `Cache-Control: no-cache, public`. No cookies are set and no session is started.
+
+### Translations
+
+The `InvalidArgumentException` messages of `@livewireTagifyScripts` are translated in English and Arabic, under the `tagify` namespace, and follow the locale of the request that renders the view. To change them, publish the translations and edit the copies:
+
+```bash title="Terminal" no-line-numbers
+php artisan vendor:publish --tag=tagify-translations
+```
+
+They are copied to `resources/lang/vendor/tagify`. Field errors reported in the browser, such as `tagify-missing`, are error codes and are not translated.
 
 ### ES Module
 

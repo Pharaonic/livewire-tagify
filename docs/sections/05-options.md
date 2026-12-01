@@ -68,7 +68,7 @@ Use single quotes around the attribute so the JSON can use double quotes. In Bla
 <input data-pharaonic="tagify" wire:model="labels" data-options='@json(["maxTags" => $limit, "dropdown" => ["maxItems" => 10]])'>
 ```
 
-Invalid JSON, or JSON that is not an object, is reported as `invalid-options` and the field is not mounted. Settings that are JavaScript functions, such as `transformTag` or `validate`, cannot be set from markup.
+Invalid JSON, or JSON that is not an object, is reported as `invalid-options` and the field is not mounted. Settings that are JavaScript functions, such as `transformTag` or `validate`, cannot be set from markup. The keys `__proto__`, `constructor`, and `prototype` are ignored at every level, so `data-options` can never change `Object.prototype`.
 
 ### Which Wins
 
