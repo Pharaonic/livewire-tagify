@@ -74,7 +74,7 @@ A plain value shows the suggestion it names: the entry of the suggestion list wh
 
 Tagify fires its own `change` event with its value as text. On a bound field, or one with `wire:change`, that event never reaches Livewire or your listeners; the package fires a plain `change` event once the value is written instead. An `updated` hook in the component needs no event at all:
 
-```php title="app/Http/Livewire/Profile.php"
+```php title="app/Livewire/Profile.php"
 public function updatedSkills($value)
 {
     $this->suggestions = Skill::related($value)->pluck('name');
