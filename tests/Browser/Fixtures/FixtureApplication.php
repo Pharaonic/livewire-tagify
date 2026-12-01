@@ -15,7 +15,7 @@ final class FixtureApplication
 {
     use CreatesApplication;
 
-    public const FIXTURES = ['tagify', 'legacy', 'issue7', 'morph', 'bundle', 'defer'];
+    public const FIXTURES = ['tagify', 'legacy', 'issue7', 'morph', 'bundle', 'defer', 'docs'];
 
     /**
      * @param  \Illuminate\Foundation\Application  $app
@@ -42,6 +42,7 @@ final class FixtureApplication
         Livewire::component('issue7-demo', Issue7Demo::class);
         Livewire::component('morph-demo', MorphDemo::class);
         Livewire::component('defer-demo', DeferDemo::class);
+        Livewire::component('docs-profile', DocsProfile::class);
 
         Route::middleware('web')->group(function (): void {
             Route::get('/{fixture}', fn (string $fixture) => view('fixtures::page', ['fixture' => $fixture]))
