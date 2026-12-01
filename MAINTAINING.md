@@ -51,6 +51,10 @@ Versions are `N.minor.patch`, where `N` is the Livewire major. Releases 1.0.0 to
 - 4.x: Livewire 4 supports Laravel 10 to 13 on PHP 8.1 to 8.5, with the 3.x tooling. The Laravel 10 floor is 10.16, the first release with `BladeCompiler::prepareStringsForCompilationUsing()`, which Livewire 4 calls when it boots. `^4.3.4` keeps every Livewire release with a known advisory out (CVE-2026-81887 affects 4.3.3 and earlier). A plain `wire:model` is deferred; `.live` and `.lazy` write right away. Without `.live`, `.blur` and `.change` only time Alpine's client-side update, so they stay deferred; triggers after `.live` write right away, since a Tagify change is the change and blur they wait for. Livewire 4 serves updates at `/livewire-{hash}/update`, with the hash taken from the app key, so the browser helpers match that path.
 - The advisory ignore list covers the Laravel framework tree of the line, which no longer receives security fixes, following the Laravel DNA.
 
+## AI ready
+
+The line ships Laravel Boost resources (`resources/boost/`: the guideline and the `tagify-development` skill), with `BoostResourcesTest`, the README `AI Ready` badge and the docs `ai-ready` section. Boost installs them only when the application selects `pharaonic/livewire-tagify` (the `packages` list of `boost.json`). Keep them the same on 3.x and 4.x apart from the Livewire semantics each line documents, and port a change like a fix.
+
 ## Verification
 
 ```bash

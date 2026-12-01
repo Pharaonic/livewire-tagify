@@ -5,6 +5,7 @@
 4.1.0 needs no code change.
 
 - **Translations:** the `InvalidArgumentException` messages of `@livewireTagifyScripts` are translated (English and Arabic) and follow the application's locale. The English messages are unchanged. They are published with `--tag=tagify-translations`, and also with the `livewire-tagify` and `pharaonic` tags, so publishing with `--tag=livewire-tagify` now copies them next to the old script. See [Translations](#translations).
+- **AI ready:** the package ships Laravel Boost resources. See [AI Ready](#ai-ready).
 
 ### From 3.x
 

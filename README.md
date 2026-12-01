@@ -10,6 +10,7 @@
   <a href="https://packagist.org/packages/Pharaonic/livewire-tagify" target="_blank"><img src="https://img.shields.io/static/v1?label=Packagist&message=pharaonic/livewire-tagify&color=blue&logo=packagist&logoColor=white" alt="Source"></a>
   <a href="https://packagist.org/packages/pharaonic/livewire-tagify" target="_blank"><img src="https://poser.pugx.org/pharaonic/livewire-tagify/v" alt="Packagist Version"></a>
   <a href="https://packagist.org/packages/pharaonic/livewire-tagify" target="_blank"><img src="https://poser.pugx.org/pharaonic/livewire-tagify/downloads" alt="Packagist Downloads"></a>
+  <a href="https://pharaonic.dev/packages/livewire/tagify#ai-ready" target="_blank"><img src="https://img.shields.io/static/v1?label=AI%20Ready&message=Laravel%20Boost&color=8B5CF6&style=flat-square" alt="AI Ready: Laravel Boost"></a>
 </p>
 
 <h3 align="center">Tagify for Livewire components: two-way <code>wire:model</code> binding for tags, select, and mix modes.</h3>
