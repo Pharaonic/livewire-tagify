@@ -1,8 +1,8 @@
 <p align="center"><a href="https://pharaonic.dev/packages/livewire/tagify" target="_blank"><img src="https://raw.githubusercontent.com/Pharaonic/livewire-tagify/develop/docs/cover.webp" alt="Livewire Tagify"></a></p>
 
 <p align="center">
-  <a href="https://php.net" target="_blank"><img src="https://img.shields.io/static/v1?label=PHP&message=8.1%20-%208.5&color=blue&style=flat-square" alt="PHP Version : 8.1 - 8.5"></a>
-  <a href="https://laravel.com" target="_blank"><img src="https://img.shields.io/static/v1?label=Laravel&message=10.x%20-%2013.x&color=F05340&style=flat-square" alt="Laravel Version : 10.x - 13.x"></a>
+  <a href="https://php.net" target="_blank"><img src="https://img.shields.io/static/v1?label=PHP&message=8.1%20|%208.2%20|%208.3%20|%208.4%20|%208.5&color=blue&style=flat-square" alt="PHP Version : 8.1 | 8.2 | 8.3 | 8.4 | 8.5"></a>
+  <a href="https://laravel.com" target="_blank"><img src="https://img.shields.io/static/v1?label=Laravel&message=10.x%20|%2011.x%20|%2012.x%20|%2013.x&color=F05340&style=flat-square" alt="Laravel Version : 10.x | 11.x | 12.x | 13.x"></a>
   <a href="https://laravel-livewire.com" target="_blank"><img src="https://img.shields.io/static/v1?label=Livewire&message=4.x&color=fb70a9&style=flat-square" alt="Livewire Version : 4.x"></a>
   <img src="https://img.shields.io/static/v1?label=License&message=MIT&color=brightgreen&style=flat-square" alt="License">
   <img src="https://github.com/Pharaonic/livewire-tagify/actions/workflows/build.yml/badge.svg?branch=4.x" alt="Build">
@@ -12,8 +12,7 @@
   <a href="https://packagist.org/packages/pharaonic/livewire-tagify" target="_blank"><img src="https://poser.pugx.org/pharaonic/livewire-tagify/downloads" alt="Packagist Downloads"></a>
 </p>
 
-<h3 align="center">Tagify for Livewire components.</h3>
-<h5 align="center">Two-way <code>wire:model</code> binding for tags, select, and mix modes, built on Livewire Assistant.</h5>
+<h3 align="center">Tagify for Livewire components: two-way <code>wire:model</code> binding for tags, select, and mix modes.</h3>
 <br>
 
 ## Installation
@@ -45,11 +44,11 @@ The field follows `skills` both ways: adding or removing a tag updates the compo
 
 ## Documentation
 
-Read the full [Livewire Tagify documentation](https://pharaonic.dev/packages/livewire/tagify) for value shapes, modes, options, bundlers such as Vite, and upgrading from 3.x.
+Full documentation: [Livewire Tagify Documentation](https://pharaonic.dev/packages/livewire/tagify), including the upgrade guide.
 
 ## Support & Security
 
-See [SUPPORT.md](SUPPORT.md) and [SECURITY.md](SECURITY.md).
+See [SUPPORT.md](SUPPORT.md) and [SECURITY.md](SECURITY.md). Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
