@@ -32,7 +32,9 @@ Versions are `N.minor.patch`, where `N` is the Livewire major. Releases 1.0.0 to
 - The dropdown defaults of releases 1.0 to 1.2: `maxItems` 25, `enabled` 1, `closeOnSelect` false, and `mapValueTo` and `searchKeys` following `data-value`.
 - A field with `wire:model`, `data-property`, or `wire:change` never lets Tagify's own `change` event through; a field with `wire:change` gets a native `change` event after its value is written.
 - `window.Pharaonic.tagify` and the error code `tagify-missing`.
-- Deprecated, kept for the whole line: `<x-pharaonic-tagify::scripts />`, the `livewire-tagify` publish tag, `Pharaonic.Tagify.init()`/`.load(target, componentId)`, and the `pharaonic.tagify.init`/`pharaonic.tagify.load` events.
+- The `tagify` translation namespace, its `messages` keys, and the translation publish tags `pharaonic`, `livewire-tagify`, `pharaonic-translations`, and `tagify-translations`.
+- `data-options` never writes to `Object.prototype`: `__proto__`, `constructor`, and `prototype` are skipped at every level.
+- Deprecated, kept for the whole line: `<x-pharaonic-tagify::scripts />`, publishing the script with the `livewire-tagify` tag, `Pharaonic.Tagify.init()`/`.load(target, componentId)`, and the `pharaonic.tagify.init`/`pharaonic.tagify.load` events.
 
 ## Package-specific constraints
 
@@ -65,7 +67,7 @@ php7.4 composer update --with laravel/framework:^7.30 --with orchestra/testbench
 
 ## Branch notes
 
-`main` holds the 1.0 to 1.2.1 releases, which were built for Livewire 2, and is not developed further. The 1.x line was started from it for Livewire 1, 2.x from 1.x for Livewire 2, and 3.x from 2.x for Livewire 3. `develop` follows the newest line.
+Releases 1.0.0 to 1.2.1, built for Livewire 2, remain available through their tags; the `main` branch that held them was removed (its tip is tagged `archive/main`). The 1.x line was started from 1.2.1 for Livewire 1, 2.x from 1.x for Livewire 2, and 3.x from 2.x for Livewire 3. `develop` follows the newest line.
 
 ## Documentation
 
