@@ -53,7 +53,7 @@ Versions are `N.minor.patch`, where `N` is the Livewire major. Releases 1.0.0 to
 
 ## AI ready
 
-The line ships Laravel Boost resources (`resources/boost/`: the guideline and the `tagify-development` skill), with `BoostResourcesTest`, the README `AI Ready` badge and the docs `ai-ready` section. Boost installs them only when the application selects `pharaonic/livewire-tagify` (the `packages` list of `boost.json`). Keep them the same on 3.x and 4.x apart from the Livewire semantics each line documents, and port a change like a fix.
+The line ships Laravel Boost resources (`resources/boost/`: the guideline and the `tagify-development` skill), with `BoostResourcesTest`, the README `AI Ready` badge and the docs `ai-ready` section. Boost installs them only when the application selects `pharaonic/livewire-tagify` (the `packages` list of `boost.json`). On Laravel 10 only Boost 1.x installs, which reads guidelines and no skills, so the guideline stays useful on its own. Boost renders the guideline with Blade after hiding inline code: keep `{{ }}` and directives out of the prose, or inside backticks. Keep them the same on 3.x and 4.x apart from the Livewire semantics each line documents, and port a change like a fix.
 
 ## Verification
 

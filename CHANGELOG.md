@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 4.1.1 - 2026-12-02
+
+### Fixed
+
+- On Laravel 10, Laravel Boost 1.x installs the guideline only. The guideline now carries the package's essentials itself and names the `tagify-development` skill as a Boost 2 resource (Laravel 11 and later), and the AI Ready docs say what each Boost installs.
+
 ## 4.1.0 - 2026-12-02
 
 ### Added
