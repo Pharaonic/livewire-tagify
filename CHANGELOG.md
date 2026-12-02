@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here.
 
+## 3.1.0 - Unreleased
+
+### Added
+
+- The exception messages of `@livewireTagifyScripts` are translated in English and Arabic under the `tagify` namespace, and published with the `pharaonic`, `livewire-tagify`, `pharaonic-translations`, and `tagify-translations` tags. The English messages are unchanged.
+- Laravel Boost resources: a guideline and the `tagify-development` skill, installed by `php artisan boost:install` when the application selects `pharaonic/livewire-tagify`.
+
+### Security
+
+- `data-options` can no longer write to `Object.prototype`: the keys `__proto__`, `constructor`, and `prototype` are ignored when its settings are merged.
+
+### Behavior Changes from 3.0.x
+
+- `php artisan vendor:publish --tag=livewire-tagify` also copies the translations to the application's lang directory, next to the deprecated script copy.
+
 ## 3.0.0 - 2026-10-25
 
 The 3.x line for Livewire 3. The attributes, the directive, the value shapes, and the JavaScript API are the same as in 2.x. The documentation's upgrade guide lists what Livewire 3 changes in your markup.

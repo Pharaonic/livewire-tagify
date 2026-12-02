@@ -32,7 +32,9 @@ Versions are `N.minor.patch`, where `N` is the Livewire major. Releases 1.0.0 to
 - The dropdown defaults of releases 1.0 to 1.2: `maxItems` 25, `enabled` 1, `closeOnSelect` false, and `mapValueTo` and `searchKeys` following `data-value`.
 - A field with `wire:model`, `data-property`, or `wire:change` never lets Tagify's own `change` event through; a field with `wire:change` gets a native `change` event after its value is written.
 - `window.Pharaonic.tagify` and the error code `tagify-missing`.
-- Deprecated, kept for the whole line: `<x-pharaonic-tagify::scripts />`, the `livewire-tagify` publish tag, `Pharaonic.Tagify.init()`/`.load(target, componentId)`, and the `pharaonic.tagify.init`/`pharaonic.tagify.load` events.
+- The `tagify` translation namespace, its `messages` keys, and the translation publish tags `pharaonic`, `livewire-tagify`, `pharaonic-translations`, and `tagify-translations`.
+- `data-options` never writes to `Object.prototype`: `__proto__`, `constructor`, and `prototype` are skipped at every level.
+- Deprecated, kept for the whole line: `<x-pharaonic-tagify::scripts />`, publishing the script with the `livewire-tagify` tag, `Pharaonic.Tagify.init()`/`.load(target, componentId)`, and the `pharaonic.tagify.init`/`pharaonic.tagify.load` events.
 
 ## Package-specific constraints
 
@@ -46,6 +48,10 @@ Versions are `N.minor.patch`, where `N` is the Livewire major. Releases 1.0.0 to
 - 2.x: Livewire 2 supports Laravel 7 to 10, so one line covers four Laravel majors, each on the PHP minors it supports (8.0 to 8.3). `^2.12.7` keeps every Livewire release with CVE-2024-47823 out. `.defer` writes are deferred through the bridge; they settle only with the next request, so `wire:change` is fired right away instead of after the write. `composer check`, including Pint, runs on PHP 8.0 with the highest dependencies, which resolve Laravel 9.
 - 3.x: Livewire 3 supports Laravel 10 to 13 on PHP 8.1 to 8.5. The Laravel 10 floor is 10.15, the first release with `Stringable::isUrl()`, which Livewire 3.8.3 calls when it renders its scripts. `^3.8.3` keeps every Livewire release with a known advisory out. A plain `wire:model` is deferred; `.live`, `.lazy`, `.change`, and `.blur` write right away, since a Tagify change is the change and blur those wait for. Navigation is `wire:navigate`, so the script tags carry `data-navigate-once`. `composer check` runs on PHP 8.1 with the highest dependencies, which resolve Laravel 10. Fixtures read the component id with `$this->getId()`.
 - The advisory ignore list covers the Laravel framework tree of the line, which no longer receives security fixes, following the Laravel DNA.
+
+## AI ready
+
+The line ships Laravel Boost resources (`resources/boost/`: the guideline and the `tagify-development` skill), with `BoostResourcesTest`, the README `AI Ready` badge and the docs `ai-ready` section. Boost installs them only when the application selects `pharaonic/livewire-tagify` (the `packages` list of `boost.json`). Keep them the same on 3.x and 4.x apart from the Livewire semantics each line documents, and port a change like a fix.
 
 ## Verification
 
@@ -65,7 +71,7 @@ php7.4 composer update --with laravel/framework:^7.30 --with orchestra/testbench
 
 ## Branch notes
 
-`main` holds the 1.0 to 1.2.1 releases, which were built for Livewire 2, and is not developed further. The 1.x line was started from it for Livewire 1, 2.x from 1.x for Livewire 2, and 3.x from 2.x for Livewire 3. `develop` follows the newest line.
+Releases 1.0.0 to 1.2.1, built for Livewire 2, remain available through their tags; the `main` branch that held them was removed (its tip is tagged `archive/main`). The 1.x line was started from 1.2.1 for Livewire 1, 2.x from 1.x for Livewire 2, and 3.x from 2.x for Livewire 3. `develop` follows the newest line.
 
 ## Documentation
 

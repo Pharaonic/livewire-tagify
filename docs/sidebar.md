@@ -2,12 +2,12 @@
   - [Overview](#overview)
   - [Installation](#installation)
   - [Basic Usage](#basic-usage)
-  - [Upgrading from 2.x](#upgrading)
 - Usage
   - [Binding](#binding)
   - [Options](#options)
   - [Select and Mix Modes](#modes)
   - [Dynamic Fields](#dynamic-fields)
+  - [AI Ready](#ai-ready)
 - API Reference
   - [API Reference](#api-reference)
   - [Compatibility](#compatibility)
@@ -16,3 +16,5 @@
   - [Troubleshooting](#troubleshooting)
 - Community
   - [Contributors](#contributors)
+- Upgrades
+  - [Upgrade Guide](#upgrade-guide)
