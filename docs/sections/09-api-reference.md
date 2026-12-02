@@ -63,4 +63,6 @@ Deprecated aliases, on `window.Pharaonic.Tagify`:
 | `pharaonic.livewire-tagify.script` | Route name of `GET /pharaonic/livewire-tagify/tagify.js` |
 | `Pharaonic\Livewire\Tagify\TagifyServiceProvider` | Auto-discovered service provider |
 | `<x-pharaonic-tagify::scripts />` | Deprecated: renders `@livewireTagifyScripts` |
-| `livewire-tagify` publish tag | Deprecated: copies the script to `public/vendor/pharaonic/pharaonic.tagify.min.js` |
+| `tagify::messages` | Translations of the directive's exception messages (English, Arabic) |
+| `tagify-translations`, `pharaonic-translations`, `livewire-tagify`, `pharaonic` publish tags | Copy the translations to `vendor/tagify` in the application's lang directory |
+| `livewire-tagify` publish tag | Deprecated for the script: also copies it to `public/vendor/pharaonic/pharaonic.tagify.min.js` |

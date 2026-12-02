@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here.
 
+## 4.1.0 - 2026-12-02
+
+### Added
+
+- The exception messages of `@livewireTagifyScripts` are translated in English and Arabic under the `tagify` namespace, and published with the `pharaonic`, `livewire-tagify`, `pharaonic-translations`, and `tagify-translations` tags. The English messages are unchanged.
+- Laravel Boost resources: a guideline and the `tagify-development` skill, installed by `php artisan boost:install` when the application selects `pharaonic/livewire-tagify`.
+
+### Behavior Changes from 4.0.x
+
+- `php artisan vendor:publish --tag=livewire-tagify` also copies the translations to the application's lang directory, next to the deprecated script copy.
+
 ## 4.0.0 - 2026-10-25
 
 The 4.x line for Livewire 4. The attributes, the directive, the value shapes, and the JavaScript API are the same as in 3.x. The documentation's upgrade guide lists what Livewire 4 changes in your markup.
