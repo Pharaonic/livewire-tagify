@@ -38,6 +38,21 @@ The 4.x line for Livewire 4. The attributes, the directive, the value shapes, an
 - Tagify 4 remains your application's dependency; the suite runs on 4.39.0.
 - Laravel 10 and 11 no longer receive security fixes.
 
+## 3.1.0 - 2026-12-02
+
+### Added
+
+- The exception messages of `@livewireTagifyScripts` are translated in English and Arabic under the `tagify` namespace, and published with the `pharaonic`, `livewire-tagify`, `pharaonic-translations`, and `tagify-translations` tags. The English messages are unchanged.
+- Laravel Boost resources: a guideline and the `tagify-development` skill, installed by `php artisan boost:install` when the application selects `pharaonic/livewire-tagify`.
+
+### Security
+
+- `data-options` can no longer write to `Object.prototype`: the keys `__proto__`, `constructor`, and `prototype` are ignored when its settings are merged.
+
+### Behavior Changes from 3.0.x
+
+- `php artisan vendor:publish --tag=livewire-tagify` also copies the translations to the application's lang directory, next to the deprecated script copy.
+
 ## 3.0.0 - 2026-10-25
 
 The 3.x line for Livewire 3. The attributes, the directive, the value shapes, and the JavaScript API are the same as in 2.x. The documentation's upgrade guide lists what Livewire 3 changes in your markup.
@@ -65,6 +80,21 @@ The 3.x line for Livewire 3. The attributes, the directive, the value shapes, an
 - Turbolinks and Turbo are not supported; Livewire 3 navigates with `wire:navigate`.
 - Tagify 4 remains your application's dependency; the suite runs on 4.39.0.
 - Laravel 10 and 11 no longer receive security fixes.
+
+## 2.1.0 - 2026-12-02
+
+### Added
+
+- The exception messages of `@livewireTagifyScripts` are translated in English and Arabic under the `tagify` namespace, and published with the `pharaonic`, `livewire-tagify`, `pharaonic-translations`, and `tagify-translations` tags. The English messages are unchanged.
+- A Laravel Boost guideline, installed by `php artisan boost:install` (Boost 1.x, Laravel 10.49 or later) when the application selects `pharaonic/livewire-tagify`.
+
+### Security
+
+- `data-options` can no longer write to `Object.prototype`: the keys `__proto__`, `constructor`, and `prototype` are ignored when its settings are merged.
+
+### Behavior Changes from 2.0.x
+
+- `php artisan vendor:publish --tag=livewire-tagify` also copies the translations to the application's lang directory, next to the deprecated script copy.
 
 ## 2.0.0 - 2026-10-24
 
@@ -115,6 +145,20 @@ These keep working on every 2.x release.
 - Laravel 7.30+, 8.75+, 9, and 10, each on the PHP minors it supports, from PHP 8.0 to 8.3.
 - Tagify 4 remains your application's dependency; the suite runs on 4.39.0.
 - Laravel 7, 8, 9, and 10 no longer receive security fixes.
+
+## 1.4.0 - 2026-12-02
+
+### Added
+
+- The exception messages of `@livewireTagifyScripts` are translated in English and Arabic under the `tagify` namespace, and published with the `pharaonic`, `livewire-tagify`, `pharaonic-translations`, and `tagify-translations` tags. The English messages are unchanged.
+
+### Security
+
+- `data-options` can no longer write to `Object.prototype`: the keys `__proto__`, `constructor`, and `prototype` are ignored when its settings are merged.
+
+### Behavior Changes from 1.3.x
+
+- `php artisan vendor:publish --tag=livewire-tagify` also copies the translations to `resources/lang/vendor/tagify`, next to the deprecated script copy.
 
 ## 1.3.1 - 2026-10-24
 
