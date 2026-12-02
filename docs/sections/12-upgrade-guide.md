@@ -1,8 +1,17 @@
-## Upgrading from 1.2
+## Upgrade Guide
+
+### From 2.0 to 2.1
+
+2.1.0 needs no code change.
+
+- **Security:** `data-options` ignores the keys `__proto__`, `constructor`, and `prototype`. Before, `data-options='{"__proto__": {...}}'` changed `Object.prototype` for the whole page. If your application builds `data-options` from user input, update.
+- **Translations:** the `InvalidArgumentException` messages of `@livewireTagifyScripts` are translated (English and Arabic) and follow the application's locale. The English messages are unchanged. They are published with `--tag=tagify-translations`, and also with the `livewire-tagify` and `pharaonic` tags, so publishing with `--tag=livewire-tagify` now copies them next to the old script. See [Translations](#translations).
+
+### From 1.2
 
 Releases 1.0 to 1.2.1 supported Livewire 2. Their successor is this 2.x line. Your markup keeps working, attributes included.
 
-### Install 2.x
+#### Install 2.x
 
 A `^1.2` constraint never moves to 2.x, so require the new line:
 
@@ -20,7 +29,7 @@ The requirements are higher than 1.2's:
 
 Composer also installs `pharaonic/livewire-assistant`.
 
-### Scripts
+#### Scripts
 
 Use the directive in new code:
 
@@ -40,7 +49,7 @@ If you published `vendor/pharaonic/pharaonic.tagify.min.js` and load it with you
 The scripts component, the publish tag, and the old JavaScript functions still work on every 2.x release. New code should use their replacements. They will be removed no earlier than a future major line.
 :::
 
-### Attributes
+#### Attributes
 
 | 1.2 | 2.x |
 | --- | --- |
@@ -52,7 +61,7 @@ The scripts component, the publish tag, and the old JavaScript functions still w
 
 New: `data-property` to bind without `wire:model`, `data-delimiters`, and `data-options` for any other Tagify setting. See [Options](#options).
 
-### Behaviour Changes
+#### Behaviour Changes
 
 - Server-side changes to the property now show in the field.
 - The field shows the property's value when it mounts. On a bound field, its own `value` attribute is ignored; 1.2 read its tags from it.
@@ -62,6 +71,10 @@ New: `data-property` to bind without `wire:model`, `data-delimiters`, and `data-
 - Tagify's own `change` event no longer reaches Livewire or your listeners on a bound field, so a field sends one request per change. `wire:change` on the field now runs, after the value is written.
 - Tagify is read from `window.Tagify` when a field mounts, not when the script loads.
 
-### JavaScript
+#### JavaScript
 
 `Pharaonic.Tagify.init()`, `Pharaonic.Tagify.load(target, componentId)`, and the `pharaonic.tagify.init` and `pharaonic.tagify.load` events still work: they call `Pharaonic.assistant.scan()`. In new code, call that directly for fields you add yourself.
+
+### Between Livewire Lines
+
+Every Livewire major has its own line: 1.x for Livewire 1, 2.x for Livewire 2, 3.x for Livewire 3, 4.x for Livewire 4. When you upgrade Livewire, require the line of the new major and read its documentation.
