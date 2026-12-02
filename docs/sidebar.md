@@ -7,6 +7,7 @@
   - [Options](#options)
   - [Select and Mix Modes](#modes)
   - [Dynamic Fields](#dynamic-fields)
+  - [AI Ready](#ai-ready)
 - API Reference
   - [API Reference](#api-reference)
   - [Compatibility](#compatibility)
