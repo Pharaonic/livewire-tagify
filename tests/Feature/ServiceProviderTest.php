@@ -24,5 +24,16 @@ it('registers the script route', function () {
 
 it('keeps the deprecated publish tag', function () {
     expect(ServiceProvider::pathsToPublish(TagifyServiceProvider::class, 'livewire-tagify'))
-        ->toBe([Script::path() => public_path('vendor/pharaonic/pharaonic.tagify.min.js')]);
+        ->toHaveKey(Script::path(), public_path('vendor/pharaonic/pharaonic.tagify.min.js'));
 });
+
+it('publishes the translations with the four tags', function (string $tag) {
+    $source = realpath(__DIR__.'/../../resources/lang');
+    $paths = [];
+
+    foreach (ServiceProvider::pathsToPublish(TagifyServiceProvider::class, $tag) as $from => $to) {
+        $paths[(string) realpath($from)] = $to;
+    }
+
+    expect($paths)->toHaveKey((string) $source, lang_path('vendor/tagify'));
+})->with(['pharaonic', 'livewire-tagify', 'pharaonic-translations', 'tagify-translations']);

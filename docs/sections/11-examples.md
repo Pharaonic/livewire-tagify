@@ -6,10 +6,10 @@ Plain tag names, suggestions from the database, and new tags allowed.
 
 - ===Component
 
-  ```php title="app/Http/Livewire/PostForm.php"
+  ```php title="app/Livewire/PostForm.php"
   <?php
 
-  namespace App\Http\Livewire;
+  namespace App\Livewire;
 
   use App\Models\Post;
   use App\Models\Tag;
