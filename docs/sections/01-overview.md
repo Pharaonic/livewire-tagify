@@ -2,11 +2,16 @@
 - Livewire Package {color=blue}
 - {release.label} {color=green}
 - {package.license} License {color=purple}
+- AI Ready {color=violet}
 :::
 
 # Livewire Tagify
 
 Livewire Tagify turns an `<input>` or `<textarea>` in a Livewire component into a Tagify field that stays in sync with the component. Put `data-pharaonic="tagify"` and `wire:model` on the field, load one Blade directive, and the tags follow the property in both directions: what the user adds or removes reaches the component, and what the server sets shows in the field. It is built on Livewire Assistant, which finds the elements, binds each one to the component that owns it, and cleans them up when Livewire removes them.
+
+:::success AI Ready
+Livewire Tagify ships a Laravel Boost guideline, loaded in every session. On Laravel 10, run `php artisan boost:install` and Claude Code, Cursor, Codex, Copilot or Gemini CLI write correct fields, bindings and options. See [AI Ready](#ai-ready).
+:::
 
 :::features
 ### Two-way binding {icon="switch"}
@@ -26,6 +31,9 @@ Each field binds to the component around it, so nested components and many field
 
 ### No Node build required {icon="package"}
 The script ships prebuilt in the Composer package, or as an ES module for bundlers such as Vite.
+
+### AI Ready {icon="bot"}
+Laravel Boost guideline included, so on Laravel 10 php artisan boost:install teaches your coding agent the package.
 :::
 
 :::info Livewire 2 line

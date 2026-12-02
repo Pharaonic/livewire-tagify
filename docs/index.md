@@ -19,13 +19,13 @@ breadcrumbs:
 card:
   topic: forms
   icon: tag
-  tags: livewire tagify tags tag-input keywords mentions autocomplete wire:model
+  tags: livewire tagify tags tag-input keywords mentions autocomplete wire:model ai-ready laravel-boost
   description: Tagify for Livewire components, with two-way wire:model binding for tags, select, and mix modes, suggestion lists, and automatic cleanup.
 
 seo:
   title: "{package.fullName} - Tagify tag inputs with wire:model for Livewire"
   description: "{package.name} binds Tagify tag inputs to Livewire components with two-way wire:model sync, suggestions, select and mix modes. {package.downloadsShort}+ downloads, {package.license} licensed."
-  keywords: livewire tagify, tagify livewire, wire:model tagify, livewire tags input, livewire keywords, laravel tagify
+  keywords: livewire tagify, tagify livewire, wire:model tagify, livewire tags input, livewire keywords, laravel tagify, laravel boost, ai ready
   author: Pharaonic
   images:
     - "{package.cover}"

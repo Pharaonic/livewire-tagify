@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ### Added
 
 - The exception messages of `@livewireTagifyScripts` are translated in English and Arabic under the `tagify` namespace, and published with the `pharaonic`, `livewire-tagify`, `pharaonic-translations`, and `tagify-translations` tags. The English messages are unchanged.
+- A Laravel Boost guideline, installed by `php artisan boost:install` (Boost 1.x, Laravel 10.49 or later) when the application selects `pharaonic/livewire-tagify`.
 
 ### Security
 

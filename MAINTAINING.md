@@ -47,6 +47,10 @@ Versions are `N.minor.patch`, where `N` is the Livewire major. Releases 1.0.0 to
 - 2.x: Livewire 2 supports Laravel 7 to 10, so one line covers four Laravel majors, each on the PHP minors it supports (8.0 to 8.3). `^2.12.7` keeps every Livewire release with CVE-2024-47823 out. `.defer` writes are deferred through the bridge; they settle only with the next request, so `wire:change` is fired right away instead of after the write. `composer check`, including Pint, runs on PHP 8.0 with the highest dependencies, which resolve Laravel 9.
 - The advisory ignore list covers the Laravel framework tree of the line, which no longer receives security fixes, following the Laravel DNA.
 
+## AI ready
+
+The line ships a Laravel Boost guideline (`resources/boost/guidelines/core.blade.php`), with `BoostResourcesTest`, the README `AI Ready` badge and the docs `ai-ready` section. Only Boost 1.x installs on a Laravel the line supports (10.49 or later, PHP 8.1 or later), and Boost 1.x installs guidelines only, so 2.x ships no skill and its guideline does not refer to one. Boost installs it only when the application selects `pharaonic/livewire-tagify` (the `guidelines` list of `boost.json`). Boost renders the guideline with Blade after hiding inline code: keep `{{ }}` and directives out of the prose, or inside backticks.
+
 ## Verification
 
 ```bash
