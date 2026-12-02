@@ -1,6 +1,6 @@
 ## Livewire Tagify (pharaonic/livewire-tagify)
 
-Tagify tag inputs bound to Livewire 3 component properties, in both directions, for tags, `select` and `mix` modes. Built on `pharaonic/livewire-assistant`. Use the `tagify-development` skill for every attribute, option and pitfall.
+Tagify tag inputs bound to Livewire 3 component properties, in both directions, for tags, `select` and `mix` modes. Built on `pharaonic/livewire-assistant`. With Laravel Boost 2 (Laravel 11 and later), the `tagify-development` skill covers every attribute, option and pitfall; the essentials are below.
 
 ### Conventions
 
@@ -9,6 +9,9 @@ Tagify tag inputs bound to Livewire 3 component properties, in both directions, 
 - Wrap the field in `wire:ignore`; key the ignored block with `wire:key` when it can appear, disappear or needs new suggestions.
 - The property holds tag objects (`[{"value":"php"}]`); with `data-direct` it holds plain values (`["php"]`), each tag's `data-key` (default `value`).
 - Pass other Tagify settings as a JSON object in `data-options`; JavaScript callbacks cannot be set from markup.
+- Shorthands: `data-suggest-list`, `data-black-list`, `data-suggest`, `data-suggest-enforce`, `data-max`, `data-delimiters`, `data-classname`, `data-value`, `data-key`. Switches are on when present and off with `"false"`.
+- Inside `wire:ignore`, new attributes from the server are not applied; keep labels and validation messages outside it. Listen with `wire:change`, never Tagify's own `change` event.
+- `data-component-id` set to a component's `$this->getId()` binds to it; fields added with JavaScript need `Pharaonic.assistant.scan(container)`.
 
 ### Main features
 
