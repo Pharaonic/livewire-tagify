@@ -4,10 +4,10 @@ A Tagify field is a normal `<input>` with `data-pharaonic="tagify"` and `wire:mo
 
 ### The Component
 
-```php title="app/Http/Livewire/Profile.php"
+```php title="app/Livewire/Profile.php"
 <?php
 
-namespace App\Http\Livewire;
+namespace App\Livewire;
 
 use Livewire\Component;
 
@@ -39,7 +39,7 @@ class Profile extends Component
 </div>
 ```
 
-That is all. The first field shows the tag `php`; adding `laravel` sets `$skills` to `["php","laravel"]`; `$this->skills = ['livewire']` on the server shows that tag instead. The second field holds Tagify's tag objects, such as `[{"value":"seo"}]`, and stops at five tags. See [Binding](#binding) for the value shapes.
+That is all. The first field shows the tag `php`; adding `laravel` sets `$skills` to `["php","laravel"]` with the component's next request (`wire:model.live` sends it right away, see [Binding](#binding)); `$this->skills = ['livewire']` on the server shows that tag instead. The second field holds Tagify's tag objects, such as `[{"value":"seo"}]`, and stops at five tags. See [Binding](#binding) for the value shapes.
 
 ### Why wire:ignore
 

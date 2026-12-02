@@ -1,0 +1,1 @@
+@livewire('docs-profile')
