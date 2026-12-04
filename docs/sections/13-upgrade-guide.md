@@ -24,7 +24,7 @@ composer require pharaonic/livewire-tagify:^3.0
 
 | | 2.x | 3.x |
 | --- | --- | --- |
-| PHP | 8.0 to 8.3 | 8.1 to 8.5 |
+| PHP | 8.0 to 8.3 | 8.1 to 8.6 |
 | Livewire | 2.12.7+ | 3.8.3+ |
 | Laravel | 7.30+, 8.75+, 9, 10 | 10.15+, 11, 12, 13 |
 | Livewire Assistant | 2.x | 3.x |
