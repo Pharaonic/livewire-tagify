@@ -1,7 +1,7 @@
 <p align="center"><a href="https://pharaonic.dev/packages/livewire/tagify" target="_blank"><img src="https://raw.githubusercontent.com/Pharaonic/livewire-tagify/develop/docs/cover.webp" alt="Livewire Tagify"></a></p>
 
 <p align="center">
-  <a href="https://php.net" target="_blank"><img src="https://img.shields.io/static/v1?label=PHP&message=8.1%20|%208.2%20|%208.3%20|%208.4%20|%208.5&color=blue&style=flat-square" alt="PHP Version : 8.1 | 8.2 | 8.3 | 8.4 | 8.5"></a>
+  <a href="https://php.net" target="_blank"><img src="https://img.shields.io/static/v1?label=PHP&message=8.1%20|%208.2%20|%208.3%20|%208.4%20|%208.5%20|%208.6&color=blue&style=flat-square" alt="PHP Version : 8.1 | 8.2 | 8.3 | 8.4 | 8.5 | 8.6"></a>
   <a href="https://laravel.com" target="_blank"><img src="https://img.shields.io/static/v1?label=Laravel&message=10.x%20|%2011.x%20|%2012.x%20|%2013.x&color=F05340&style=flat-square" alt="Laravel Version : 10.x | 11.x | 12.x | 13.x"></a>
   <a href="https://laravel-livewire.com" target="_blank"><img src="https://img.shields.io/static/v1?label=Livewire&message=3.x&color=fb70a9&style=flat-square" alt="Livewire Version : 3.x"></a>
   <img src="https://img.shields.io/static/v1?label=License&message=MIT&color=brightgreen&style=flat-square" alt="License">
@@ -29,7 +29,7 @@ Load Tagify as usual, then add the scripts once in your layout, before or after 
 @livewireTagifyScripts
 ```
 
-No Node build is needed. The 3.x line supports Livewire 3.8.3+ on Laravel 10.15+, 11, 12, and 13 with PHP 8.1 to 8.5.
+No Node build is needed. The 3.x line supports Livewire 3.8.3+ on Laravel 10.15+, 11, 12, and 13 with PHP 8.1 to 8.6.
 
 Coming from 2.x? Run `composer require pharaonic/livewire-tagify:^3.0`. A plain `wire:model` now waits for the next request, as everywhere in Livewire 3; the documentation lists what changed.
 
