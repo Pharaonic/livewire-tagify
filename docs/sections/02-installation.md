@@ -21,7 +21,15 @@ Composer also installs `pharaonic/livewire-assistant`. Laravel discovers both se
 :::warning Composer and unmaintained Laravel versions
 Livewire 3.8.3 and later, Laravel 12, and Laravel 13 have no known advisories. Every Laravel 10 and 11 release has security advisories that no release in its major fixes. Adding this package to an existing application works, because Composer leaves locked packages alone. When you later install or update Laravel 10 or 11, recent Composer versions refuse to resolve it.
 
-If you accept the risk, allow `laravel/framework` in your application's `composer.json`. That is the only package to allow on a fresh Laravel 10 or 11 application with Livewire 3:
+If you accept the risk, allow the affected packages in your application's `composer.json`. These lists resolve a fresh application with Livewire 3.
+
+On Laravel 10:
+
+```bash title="Terminal" no-line-numbers
+composer config --json policy.advisories.ignore '{"laravel/framework": "No fixed release within this Laravel major.", "laravel/serializable-closure": "No fixed release within this Laravel major.", "nesbot/carbon": "No fixed release within this Laravel major."}'
+```
+
+On Laravel 11:
 
 ```bash title="Terminal" no-line-numbers
 composer config --json policy.advisories.ignore '{"laravel/framework": "No fixed release within this Laravel major."}'
